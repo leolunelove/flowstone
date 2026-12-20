@@ -58,6 +58,7 @@ function choose(i, fromProduct = false) {
   const p = products[i]
   result.innerHTML = `
     <div class="ritual">
+      <small class="tone" style="${styleFor(i)}">${p[0]}</small>
       <h3>${p[5]}</h3>
       <ol>${p.slice(6).map((t,j)=>`<li><span aria-hidden="true">0${j+1}</span>${t}</li>`).join('')}</ol>
       <button class="suggestion" data-id="${i}" aria-haspopup="dialog">
@@ -71,20 +72,39 @@ function choose(i, fromProduct = false) {
     stones[i].focus({preventScroll:true})
     $('#rituals').scrollIntoView({block:'start'})
   }
-  const rect = result.getBoundingClientRect()
-  const bottom = mobile.matches ? nav.getBoundingClientRect().top - 24 : innerHeight - 32
-  const top = mobile.matches ? 24 : 90
-  const shift = Math.min(rect.bottom-bottom, rect.top-top)
   if (fromProduct) {
     if (location.hash !== '#rituals') history.pushState(null,'','#rituals')
     stones[i].focus({preventScroll:true})
-    const start = $('#rituals h2').getBoundingClientRect().top - top
-    scrollBy({top:Math.max(start,shift)})
-  } else if (shift > 0 || rect.top < top) scrollBy({top:shift})
+  }
+  frameRitual(fromProduct)
+  if (result.classList.contains('compact-result') && stones[i].matches(':focus-visible')) {
+    // Keep keyboard navigation with the visible steps.
+    const heading=result.querySelector('h3')
+    heading.tabIndex=-1
+    heading.focus({preventScroll:true})
+  }
 }
-stones.forEach((stone,i) => stone.onclick = () => {
-  if (stone.getAttribute('aria-pressed') !== 'true') choose(i)
-  else result.scrollIntoView({block:'nearest'})
+// On shorter screens give the steps their own view, with the choice still identified.
+function frameRitual(fromProduct,measureOnly=false) {
+  if (!result.querySelector('.ritual')) return
+  const bar=nav.getBoundingClientRect()
+  const docked=bar.top>innerHeight/2
+  const top=docked?20:bar.height+(innerHeight<=390?20:36)
+  const bottom=docked?bar.top-20:innerHeight-24
+  const stoneTop=$('#stones').getBoundingClientRect().top
+  result.classList.remove('compact-result')
+  const compact=result.getBoundingClientRect().bottom-stoneTop>bottom-top
+  result.classList.toggle('compact-result',compact)
+  if (measureOnly) return
+  const rect=result.getBoundingClientRect()
+  const first=compact?rect.top:$('#rituals h2').getBoundingClientRect().top
+  const move=Math.min(rect.top-top,rect.bottom-bottom)
+  if(compact || fromProduct)scrollBy({top:Math.max(first-top,move)})
+  else if(move>0 || rect.top<top)scrollBy({top:move})
+}
+stones.forEach((stone,i)=>stone.onclick=()=>{
+  if(stone.getAttribute('aria-pressed')==='true')frameRitual(false)
+  else choose(i)
 })
 
 // Keep the same close, previous and next buttons mounted as the product changes.
@@ -159,6 +179,8 @@ modal.onkeydown = e => {
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-id]')
   if (!btn || modal.open) return
+  // Stop any ongoing anchor scroll at the position where the product was opened.
+  scrollTo({top:scrollY,behavior:'instant'})
   returnTo = btn
   showProduct(+btn.dataset.id)
   modal.showModal()
@@ -292,8 +314,10 @@ function scrollState(force=false) {
     if (!drag && !pending) highlight(link)
   }
   if(!motion.matches){
-    const y=$('.portrait').getBoundingClientRect().top
-    $('.portrait img').style.transform='translateY('+Math.max(-11,Math.min(0,-8+y/innerHeight*9))+'%)'
+    const photo=$('.portrait').getBoundingClientRect()
+    if (photo.bottom>0 && photo.top<innerHeight) {
+      $('.portrait img').style.transform='translateY('+Math.max(-11,Math.min(0,-8+photo.top/innerHeight*9))+'%)'
+    }
     if(scrollY<innerHeight*1.3) {
       $('.hero').style.translate='0 '+Math.min(16,scrollY*.04)+'px'
       $('.wave').style.transform='scaleY('+(1+Math.min(1,scrollY/innerHeight)*.14)+')'
@@ -308,7 +332,15 @@ function onScroll(){
   if(!queued){queued=true;requestAnimationFrame(()=>scrollState())}
 }
 addEventListener('scroll',onScroll,{passive:true})
-addEventListener('resize',()=>scrollState(true))
+let lastWidth=innerWidth, lastHeight=innerHeight
+addEventListener('resize',()=>{
+  scrollState(true)
+  if (lastWidth!==innerWidth || (!matchMedia('(pointer:coarse)').matches && lastHeight!==innerHeight)) {
+    lastWidth=innerWidth
+    lastHeight=innerHeight
+    frameRitual(false,true)
+  }
+})
 new ResizeObserver(()=>scrollState(true)).observe(nav)
 scrollState(true)
 document.fonts.ready.then(()=>{

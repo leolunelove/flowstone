@@ -179,8 +179,11 @@ article .pill{margin-top:.5em;font-size:15px}
  .pill{font-size:14px}
  #products{padding-top:9vw}
 }
+@media(min-width:741px) and (orientation:portrait){
+ #home{min-height:min(100svh,89vw)}
+}
 @media(min-width:741px) and (max-width:980px){
- #home{min-height:min(100svh,89vw);padding-block:15vw}
+ #home{padding-block:15vw}
  .actions .pill{padding-inline:1em}
  #about h2{font-size:4.35vw}
  #goods strong{font-size:22px}
@@ -274,6 +277,13 @@ article .pill{margin-top:.5em;font-size:15px}
  .hero .cutout{margin-bottom:6px}
  h1{font-size:min(10.48vw,6.1svh)}
 }
+@media(max-width:740px) and (max-height:600px) and (orientation:portrait){
+ header{top:12px}
+ header .brand{font-size:22px}
+ #home{padding-block:60px calc(82px + env(safe-area-inset-bottom));gap:12px}
+ #home p{margin:10px auto 13px;font-size:14px}
+ .hero{min-width:0;width:clamp(128px,calc(80svh - 306px),166px)}
+}
 @media(max-width:740px) and (max-height:510px) and (orientation:landscape){
  header{justify-content:flex-start}
  #home{flex-direction:row;text-align:left;padding:70px 6% 88px}
@@ -285,10 +295,7 @@ article .pill{margin-top:.5em;font-size:15px}
 }
 #tryIt.back .arrow{rotate:180deg}
 .rechoose{display:none}
-@media(max-width:740px) and (max-height:790px),(max-height:720px){
- .rechoose{display:flex;align-items:center;gap:.6em;justify-content:center;min-height:44px;margin:12px auto 0;font-size:15px}
- .rechoose .arrow{rotate:-90deg;width:1em}
-}
+
 @media(max-width:740px) and (min-height:791px){
  #result{margin-top:6vw}
  .ritual li{padding-block:12px}
@@ -361,4 +368,61 @@ footer a:not(.brand){text-decoration:underline;text-underline-offset:.24em;text-
  dialog{scroll-padding-top:52px}
  .gallery{margin-top:8px}
  .pager{inset:auto 0 calc(50% - 22px)}
+}
+
+/* Keep the introduction and both actions together when a phone is turned sideways. */
+@media(min-width:568px) and (max-height:510px) and (orientation:landscape){
+ :root{--side:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));scroll-padding:60px 0 10px}
+ header{top:10px;justify-content:start}
+ header .brand{font-size:clamp(20px,2.65vw,26px);margin-top:4px}
+ nav,nav.compact{top:8px;bottom:auto;right:var(--side);transform:none;translate:none;padding:4px;font-size:clamp(12px,1.65vw,14px)}
+ nav i{padding:4px}
+ nav a,nav i span{min-height:36px;padding:5px .78em}
+ #home{min-height:100svh;flex-direction:row;padding:62px var(--side) 40px;gap:10px;text-align:left}
+ h1{font-size:min(5.2vw,10svh);line-height:1.06}
+ #home p{max-width:48vw;margin:10px 0 14px;font-size:clamp(13px,1.7vw,16px);line-height:1.3}
+ .actions{justify-content:start}
+ .actions .pill{font-size:clamp(12px,1.55vw,15px);min-height:38px;padding:.58em .86em;gap:.45em}
+ .hero{width:min(31vw,calc(81svh - 60px));margin:0;font-size:12px}
+ .hero .cutout{margin-bottom:4px}
+ .wave{height:37px}
+ .down{display:none}
+ #stones{grid-template-columns:repeat(4,1fr);gap:2vw}
+ #stones button{font-size:clamp(16px,2.2vw,21px)}
+ #rituals{padding-block:6vw 10vw}
+ #rituals h2{font-size:4.75vw}
+ #rituals .row{margin-top:4vw}
+ #result{margin-top:3vw}
+ #result ol{display:flex;margin:14px auto;gap:3vw;font-size:15px}
+ #result li{display:block;padding:8px 0}
+ #result li span{margin-bottom:6px}
+ #result .suggestion{padding:4px 18px 4px 4px}
+ #result .photo{width:46px}
+ #contact{padding-block:6vw;gap:26px;grid-template-columns:1fr 1fr;display:grid;font-size:14px}
+ #contact h3{margin-bottom:.6em}
+}
+@media(min-width:741px){
+ #products{scroll-margin-top:-45px}
+}
+.hero{transition:scale .35s var(--ease)}
+.ritual .tone{display:none}
+#result.compact-result .tone{display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;color:var(--grey)}
+.tone::before{content:"";width:20px;height:15px;background:var(--c);border-radius:var(--shape)}
+#result.compact-result .rechoose{display:flex;align-items:center;gap:.6em;justify-content:center;min-height:44px;margin:8px auto 0;font-size:15px}
+#result.compact-result .rechoose .arrow{rotate:-90deg;width:1em}
+@media(min-width:741px),(min-width:568px) and (max-height:510px) and (orientation:landscape){
+ #result.compact-result{margin-top:max(5vw,86px)}
+}
+@media(max-width:740px) and (orientation:portrait){
+ #rituals:has(.compact-result){padding-bottom:max(21vw,calc(108px + env(safe-area-inset-bottom)))}
+}
+@media(min-width:568px) and (max-width:740px) and (max-height:510px) and (orientation:landscape){
+ #home{text-align:left;justify-content:space-between}
+}
+@media(min-width:568px) and (max-height:390px) and (orientation:landscape){
+ #result.compact-result .rechoose{display:inline-flex;vertical-align:middle;margin:0 0 0 18px}
+ #result .suggestion{vertical-align:middle}
+ #result .tone{margin-bottom:5px}
+ #result ol{margin-block:8px}
+ #result li{padding-block:5px}
 }
