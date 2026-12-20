@@ -426,3 +426,9 @@ footer a:not(.brand){text-decoration:underline;text-underline-offset:.24em;text-
  #result ol{margin-block:8px}
  #result li{padding-block:5px}
 }
+
+/* Leave distinct landing positions for the studio and contact links on tall tablets. */
+@media(min-width:741px) and (orientation:portrait){
+ #about{min-height:66svh}
+ #contact{min-height:40svh;align-content:center;align-items:start}
+}
