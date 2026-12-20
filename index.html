@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="Flowstone is a modern apothecary and treatment studio in Bristol. Explore our four botanical blends and find a daily ritual.">
+  <title>Flowstone — Apothecary &amp; Treatment Studio</title>
+  <link rel="icon" href="mark.png">
+  <link rel="preload" href="FixelText-Light.ttf" as="font" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+      <symbol id="stack" viewBox="0 0 110 92"><path d="M5 76C5 57 40 57 72 60S124 85 81 88 5 90 5 76ZM25 49C15 33 64 23 84 33S89 59 59 59 30 56 25 49ZM38 20C34 6 67 -5 71 11S42 35 38 20Z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a href="#home" class="brand"><img src="mark.png" alt="" width="86" height="108">Flowstone</a>
+    <nav aria-label="Main">
+      <i aria-hidden="true"></i>
+      <a href="#home" class="active" aria-current="location">Home</a>
+      <a href="#products">Products</a>
+      <a href="#rituals">Rituals</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home">
+      <div>
+        <h1>Modern Wellness,<br>Rooted in Wisdom</h1>
+        <p>Blending ancient practices with contemporary care<br> to inspire calm, balance, and daily self-care rituals.</p>
+        <div class="actions">
+          <a class="pill filled" href="#products">Explore products <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pill" href="#rituals">Find your ritual</a>
+        </div>
+      </div>
+      <button class="hero" data-id="1" aria-haspopup="dialog" aria-label="View Peace aromatherapy oil">
+        <span class="cutout"><img src="hero.png" fetchpriority="high" width="1000" height="1120" alt="Hands holding botanical oil and a glass dropper">
+        <svg viewBox="0 0 620 694.4" class="caption" aria-hidden="true">
+          <path fill="var(--paper)" d="M0 493 L23 458 Q49 372 132 308 Q215 245 290 226 V189 H0Z"/>
+          <path id="curve" fill="none" d="M19 460 C56 341 165 251 286 212"/>
+          <text><textPath href="#curve" startOffset="50%" text-anchor="middle">Peace · Aromatherapy Oil</textPath></text>
+        </svg></span>
+        <span>View product <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </button>
+      <svg class="wave" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 30 Q105 -13 310 33 T1000 80 V101 H0Z"/></svg>
+      <a class="down" href="#products" aria-label="Scroll to collection"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section id="products">
+      <h2>The Collection</h2>
+      <div class="row" id="goods"></div>
+    </section>
+    <section id="rituals">
+      <small>Find your ritual</small>
+      <h2>What do you need today?</h2>
+      <div class="row" id="stones" role="group" aria-label="Choose a stone"></div>
+      <div id="result" aria-live="polite" aria-atomic="true">Choose a stone to reveal your ritual</div>
+    </section>
+    <section id="about">
+      <div class="portrait"><img src="studio.jpg" alt="A cup of chamomile tea at our studio table" fetchpriority="low" width="1536" height="1024"></div>
+      <div>
+        <svg class="stack" aria-hidden="true" viewBox="0 0 110 92"><use href="#stack"/></svg>
+        <h2>Ancient Wisdom,<br>Modern Care</h2>
+        <p>At Flowstone, every treatment begins with a warm cup of tea. It gives us time to listen, and you a moment to arrive.</p>
+        <p>Our apothecary grew out of that first cup. We borrow from the old practices of steeping herbs, blending oils and working with touch to make small rituals you can take home.</p>
+        <a class="pill" href="#contact">Visit the studio <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <h2 class="sr">Contact and studio hours</h2>
+    <div class="signature"><a href="#home" class="brand" aria-label="Flowstone, back to top"><img src="mark.png" alt="">Flowstone <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a><small>Apothecary &amp; Treatment Studio</small></div>
+    <div><h3>Studio hours</h3><p class="hours"><span>Tue – Fri</span> <span>10:00 – 18:00</span><span>Saturday</span> <span>10:00 – 16:00</span></p>14 Linden Lane, Bristol</div>
+    <div><h3>Contact</h3><p><a href="mailto:hello@flowstone.example">hello@flowstone.example</a></p>
+      <a href="https://instagram.com/">Instagram <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>　<a href="https://pinterest.com/">Pinterest <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div>
+      <h3>Letters from the studio</h3>
+      <form aria-label="Letters from the studio">
+        <input autocomplete="email" type="email" required placeholder="Email address" aria-label="Email address" aria-describedby="note">
+        <button aria-label="Preview newsletter signup"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </form>
+      <small role="alert" id="warning"></small>
+      <small role="status" id="note">Newsletter preview · No emails sent</small>
+    </div>
+  </footer>
+  <dialog aria-labelledby="title">
+    <div class="handle" aria-hidden="true"></div>
+    <button aria-label="Close" id="closeBtn" autofocus><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <article></article>
+  </dialog>
+</body>
+</html>
