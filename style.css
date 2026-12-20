@@ -480,3 +480,18 @@ footer a:not(.brand){text-decoration:underline;text-underline-offset:.24em;text-
 @media(prefers-reduced-motion:reduce){
  .hero:active .product-stamp{rotate:none}
 }
+/* Bring the studio action into view on shorter laptop screens. */
+@media(min-width:1101px) and (min-height:511px){
+ #about{scroll-margin-top:clamp(-72px,100svh - 61vw,0px)}
+}
+/* Keep the newsletter field above the floating bar on short phones. */
+@media(max-width:740px) and (orientation:portrait) and (max-height:760px){
+ #contact{
+  --space:clamp(18px,16svh - 74px,38px);
+  gap:var(--space);
+  padding-top:min(18vw,clamp(28px,30svh - 143px,90px));
+  scroll-margin-top:-16px
+ }
+ #contact h3{margin-bottom:min(.8em,var(--space)*.48)}
+ #contact p{margin-bottom:min(.6em,var(--space)*.28)}
+}
