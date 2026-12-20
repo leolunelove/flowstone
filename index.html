@@ -8,7 +8,7 @@
   <title>Flowstone — Apothecary &amp; Treatment Studio</title>
   <link rel="icon" href="mark.png">
   <link rel="preload" href="FixelText-Light.ttf" as="font" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a href="#home" class="brand"><img src="mark.png" alt="" width="86" height="108">Flowstone</a>
+    <small class="studio-label">Apothecary &amp;<br>Treatment Studio</small>
     <nav aria-label="Main">
       <i aria-hidden="true"></i>
       <a href="#home" class="active" aria-current="location">Home</a>
@@ -40,6 +41,7 @@
           <a class="pill" href="#rituals">Find your ritual</a>
         </div>
       </div>
+      <div class="feature">
       <button class="hero" data-id="1" aria-haspopup="dialog" aria-label="View Peace aromatherapy oil">
         <span class="cutout"><img src="hero.png" fetchpriority="high" width="1000" height="1120" alt="Hands holding botanical oil and a glass dropper">
         <svg viewBox="0 0 620 694.4" class="caption" aria-hidden="true">
@@ -47,8 +49,15 @@
           <path id="curve" fill="none" d="M19 460 C56 341 165 251 286 212"/>
           <text><textPath href="#curve" startOffset="50%" text-anchor="middle">Peace · Aromatherapy Oil</textPath></text>
         </svg></span>
-        <span>View product <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        <span class="product-link">View product <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        <svg class="product-stamp" viewBox="0 0 100 100" aria-hidden="true">
+          <path fill="#c7b3d6" d="M4 52C4 23 29 6 51 6C81 6 97 21 96 46C95 73 73 93 42 94C16 95 4 81 4 52Z"/>
+          <path id="stamp-arc" fill="none" d="M14 49C16 95 81 91 85 43"/>
+          <text text-anchor="middle"><textPath href="#stamp-arc" startOffset="50%">View product</textPath></text>
+          <use href="#arrow" x="32" y="22" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-45 50 40)"/>
+        </svg>
       </button>
+      </div>
       <svg class="wave" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 30 Q105 -13 310 33 T1000 80 V101 H0Z"/></svg>
       <a class="down" href="#products" aria-label="Scroll to collection"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
