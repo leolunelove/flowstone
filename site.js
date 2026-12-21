@@ -333,13 +333,25 @@ function onScroll(){
   if(!queued){queued=true;requestAnimationFrame(()=>scrollState())}
 }
 addEventListener('scroll',onScroll,{passive:true})
-let lastWidth=innerWidth, lastHeight=innerHeight
+let lastWidth=innerWidth, lastHeight=innerHeight, resizeTimer
 addEventListener('resize',()=>{
   scrollState(true)
   if (lastWidth!==innerWidth || (!matchMedia('(pointer:coarse)').matches && lastHeight!==innerHeight)) {
     lastWidth=innerWidth
     lastHeight=innerHeight
     frameRitual(false,true)
+    // Once resizing settles, uncover a recommendation still in the reading area.
+    clearTimeout(resizeTimer)
+    resizeTimer=setTimeout(()=>{
+      if(modal.open || active!==$('#rituals') || pending)return
+      const item=result.querySelector('.suggestion')
+      if(!item)return
+      const bar=nav.getBoundingClientRect()
+      const edge=bar.top>innerHeight/2 ? bar.top : innerHeight
+      const rect=item.getBoundingClientRect()
+      if(rect.top<innerHeight && rect.bottom>edge-12 && result.getBoundingClientRect().top>0)
+        frameRitual(false)
+    },150)
   }
 })
 new ResizeObserver(()=>scrollState(true)).observe(nav)
