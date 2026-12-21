@@ -556,7 +556,7 @@ footer a:not(.brand){text-decoration:underline;text-underline-offset:.24em;text-
 }
 @media(min-width:568px) and (max-height:510px) and (orientation:landscape){
  #home{padding-block:54px 27px}
- #products{padding-block:6vw 11vw;scroll-margin-top:-24px}
+ #products{padding-block:6vw 11vw;scroll-margin-top:clamp(-72px,75px - 17.5vw,-24px)}
  #goods{margin-top:3vw}
  #contact{padding-block:4vw}
 }
