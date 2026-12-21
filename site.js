@@ -89,8 +89,9 @@ function frameRitual(fromProduct,measureOnly=false) {
   if (!result.querySelector('.ritual')) return
   const bar=nav.getBoundingClientRect()
   const docked=bar.top>innerHeight/2
-  const top=docked?20:bar.height+(innerHeight<=390?20:36)
-  const bottom=docked?bar.top-20:innerHeight-24
+  const unit = Math.max(1,bar.height / (docked ? 54 : 50))
+  const top=docked?20*unit:bar.height+(innerHeight<=390?20:36*unit)
+  const bottom=docked?bar.top-20*unit:innerHeight-24*unit
   const stoneTop=$('#stones').getBoundingClientRect().top
   result.classList.remove('compact-result')
   const compact=result.getBoundingClientRect().bottom-stoneTop>bottom-top
@@ -383,7 +384,7 @@ function finishDrag(e){
   drag=null
   nav.classList.remove('dragging')
   dragged=Boolean(last.moved)
-  if(last.moved && e.type==='pointerup' && Math.abs(e.clientY-nav.getBoundingClientRect().top-25)<60)last.over.click()
+  if(last.moved && e.type==='pointerup' && Math.abs(e.clientY-nav.getBoundingClientRect().top-nav.offsetHeight/2)<nav.offsetHeight/2+35)last.over.click()
   else if(last.moved)resetTarget()
 }
 window.addEventListener('pointerup',finishDrag)
